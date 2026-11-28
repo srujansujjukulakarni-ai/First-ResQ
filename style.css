@@ -951,3 +951,70 @@ footer p {
     }
 
 }
+
+
+/* ========================================
+   FIRST RESQ V2 — ONE-TAP SOS EXPERIENCE
+   ======================================== */
+.sos-btn {
+    width: min(100%, 430px);
+    min-height: 78px;
+    margin: 18px auto 8px;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 2px solid #ffb4ae;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #c62828, #8f1010);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(160, 20, 20, .28);
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.sos-btn:disabled { opacity: .82; cursor: wait; }
+.sos-btn-label { font-size: 20px; font-weight: 800; letter-spacing: .4px; }
+.sos-btn-subtitle { font-size: 12px; font-weight: 500; }
+.sos-help-text { max-width: 430px; margin: 0 auto 12px; font-size: 12px; line-height: 1.5; color: #666; text-align: center; }
+.sos-panel {
+    width: min(100%, 620px);
+    margin: 14px auto 18px;
+    padding: 18px;
+    border: 1px solid #e6b7b7;
+    border-radius: 16px;
+    background: #fff8f7;
+    color: #292323;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.sos-panel[hidden] { display: none !important; }
+.sos-panel-heading { margin-bottom: 12px; font-size: 17px; font-weight: 800; color: #8f1010; text-align: center; }
+.sos-call-112 {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #b42318;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+}
+.sos-secondary-call { margin: 10px 0; text-align: center; font-size: 14px; }
+.sos-secondary-call a, .emergency-support-note a { color: #a51e18; font-weight: 800; text-decoration: underline; }
+.sos-location-status { margin: 12px 0; padding: 10px; border-radius: 8px; background: #fff; font-size: 13px; line-height: 1.5; text-align: center; }
+.sos-find-again { display: block; width: 100%; min-height: 44px; border: 1px solid #a51e18; border-radius: 9px; background: #fff; color: #8f1010; font-weight: 700; }
+.emergency-support-note { margin-top: 9px; font-size: 13px; }
+.sos-btn:focus-visible, .sos-find-again:focus-visible, .sos-call-112:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+@media (max-width: 480px) {
+    .sos-btn { width: 100%; }
+    .sos-panel { padding: 14px; }
+    .sos-btn-label { font-size: 18px; }
+}

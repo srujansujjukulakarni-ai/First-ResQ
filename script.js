@@ -12,6 +12,37 @@ const FIRST_RESQ_API =
 
 
 // ========================================
+// FIRST RESQ V2 — IMMEDIATE ASSISTANCE SOS
+// ========================================
+
+function activateSOS() {
+    const panel = document.getElementById("sosPanel");
+    const status = document.getElementById("sosLocationStatus");
+    const sosButton = document.getElementById("sosBtn");
+
+    if (panel) {
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    if (status) {
+        status.textContent = "Getting your location and searching for nearby hospitals…";
+    }
+
+    if (sosButton) {
+        sosButton.disabled = true;
+        sosButton.querySelector(".sos-btn-label").textContent = "SOS ACTIVATED";
+    }
+
+    // Start the existing GPS + Worker API flow without automatically placing a call.
+    // The user always chooses whether to tap the phone's emergency dialer.
+    findNearbyHelp();
+
+    // The emergency call links are immediately visible in the SOS panel.
+}
+
+
+// ========================================
 // FIND NEARBY HELP
 // ========================================
 
@@ -55,6 +86,9 @@ function findNearbyHelp() {
     status.textContent =
         "📍 Getting your location...";
 
+    const sosStatus = document.getElementById("sosLocationStatus");
+    if (sosStatus) sosStatus.textContent = "Getting your current location…";
+
     button.disabled = true;
 
     button.textContent =
@@ -95,6 +129,9 @@ function findNearbyHelp() {
             // Location found
             status.textContent =
                 "✅ Location found!";
+
+            const sosStatus = document.getElementById("sosLocationStatus");
+            if (sosStatus) sosStatus.textContent = "Location found. Searching nearby hospitals…";
 
 
             button.disabled = false;
@@ -237,6 +274,11 @@ function findNearbyHelp() {
 
             }
 
+            const sosStatus = document.getElementById("sosLocationStatus");
+            if (sosStatus) {
+                sosStatus.textContent = status.textContent + " You can still call 112 or 108 above.";
+            }
+
         },
 
 
@@ -309,8 +351,14 @@ async function loadNearbyEmergencyResources() {
         // CALL CLOUDFLARE WORKER
         // ========================================
 
-        const response =
-            await fetch(apiUrl);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        let response;
+        try {
+            response = await fetch(apiUrl, { signal: controller.signal });
+        } finally {
+            clearTimeout(timeoutId);
+        }
 
 
         if (!response.ok) {
@@ -336,13 +384,12 @@ async function loadNearbyEmergencyResources() {
         // CHECK API RESPONSE
         // ========================================
 
-        if (!data.success) {
-
+        if (!data || data.success !== true) {
             throw new Error(
-                data.error ||
+                (data && data.message) ||
+                (data && data.error) ||
                 "Unable to find nearby resources."
             );
-
         }
 
 
@@ -351,10 +398,17 @@ async function loadNearbyEmergencyResources() {
         // ========================================
 
         if (coordinates) {
+            const bloodBankFailed = /blood bank search failed/i.test(
+                String(data.message || "") + " " + String(data.error || "")
+            );
+            coordinates.textContent = bloodBankFailed
+                ? "📍 Hospital/resource response received. Blood-bank search is currently unavailable; use the blood-bank Maps option."
+                : "📍 Nearby emergency resources found.";
+        }
 
-            coordinates.textContent =
-                "📍 Nearby emergency resources found.";
-
+        const sosStatus = document.getElementById("sosLocationStatus");
+        if (sosStatus) {
+            sosStatus.textContent = "Nearby resource results loaded. Choose a hospital route or call emergency services.";
         }
 
 
@@ -378,10 +432,13 @@ async function loadNearbyEmergencyResources() {
 
 
         if (coordinates) {
-
             coordinates.textContent =
-                "⚠️ Unable to load nearby emergency resources. Please try again.";
+                "⚠️ Nearby resource lookup failed. You can still use Google Maps or call emergency services.";
+        }
 
+        const sosStatus = document.getElementById("sosLocationStatus");
+        if (sosStatus) {
+            sosStatus.textContent = "Nearby search is unavailable right now. Call 112 or 108, or use the map search options.";
         }
 
     }

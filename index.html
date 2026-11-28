@@ -77,18 +77,39 @@
 
 
 
-                <!-- 108 EMERGENCY BUTTON -->
-
-                <a
-                    href="tel:108"
-                    class="emergency-btn"
+                <!-- FIRST RESQ V2: ONE-TAP SOS -->
+                <button
+                    id="sosBtn"
+                    class="sos-btn"
+                    type="button"
+                    onclick="activateSOS()"
+                    aria-describedby="sosHelpText"
                 >
-                    🚑 CALL 108
+                    <span class="sos-btn-label">🆘 SOS — GET HELP NOW</span>
+                    <span class="sos-btn-subtitle">Show emergency call and nearby help</span>
+                </button>
+                <p id="sosHelpText" class="sos-help-text">
+                    SOS prepares nearby help. You choose when to place an emergency call.
+                </p>
+
+                <div id="sosPanel" class="sos-panel" hidden aria-live="polite">
+                    <div class="sos-panel-heading">🚨 Immediate emergency access</div>
+                    <a href="tel:112" class="sos-call-112">CALL 112 — EMERGENCY</a>
+                    <p class="sos-secondary-call">Ambulance access: <a href="tel:108">Call 108</a></p>
+                    <p id="sosLocationStatus" class="sos-location-status">
+                        Preparing your location and nearby hospital search…
+                    </p>
+                    <button type="button" class="sos-find-again" onclick="findNearbyHelp()">
+                        Retry location / nearby help
+                    </button>
+                </div>
+
+                <!-- EXISTING AMBULANCE BUTTON -->
+                <a href="tel:108" class="emergency-btn">
+                    🚑 CALL 108 — AMBULANCE
                 </a>
 
-
-
-                <!-- LOCATION BUTTON -->
+                <!-- EXISTING LOCATION BUTTON -->
 
                 <button
                     id="locationBtn"
@@ -405,12 +426,10 @@
                 </p>
 
 
-                <a
-                    href="tel:108"
-                    class="emergency-call-small"
-                >
-                    📞 CALL 108
+                <a href="tel:112" class="emergency-call-small">
+                    🆘 CALL 112 — EMERGENCY
                 </a>
+                <p class="emergency-support-note">Ambulance access: <a href="tel:108">108</a>.</p>
 
             </div>
 
@@ -478,9 +497,10 @@
 
         <p class="disclaimer">
 
-            First ResQ is currently an early-stage project.
-            Emergency service availability and response times may vary.
-            In an emergency, contact the appropriate official emergency service.
+            First ResQ is an early-stage emergency-navigation prototype.
+            It can open your phone dialer and help you find map directions, but it does not dispatch
+            an ambulance or send alerts to contacts. Emergency availability and response times may vary.
+            In an emergency, contact official emergency services directly.
 
         </p>
 
